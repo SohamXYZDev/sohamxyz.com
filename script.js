@@ -22,7 +22,7 @@ const PRODUCTS = {
   openboard: {
     title: 'OpenBoard',
     desc: 'Open-source, hardware-agnostic digital examination engine with embedded Desmos. Engineered to load in under 100ms on legacy 2013 Pentium hardware.',
-    image: 'assets/openboard-og.png',
+    image: 'assets/openboard-og.png?v=2',
     alt: 'OpenBoard digital examination interface',
     primaryLabel: 'Open live app',
     primaryUrl: 'https://sohamxyz.com/openboard',
