@@ -116,7 +116,8 @@ button:focus-visible {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  padding: 40px var(--margin) 0;
+  padding: 32px var(--margin) 24px;
+  gap: 24px;
   overflow: hidden;
 }
 
@@ -165,13 +166,13 @@ button:focus-visible {
 .hero-monument {
   font-size: clamp(140px, 23.5vw, 370px);
   font-weight: 900;
-  line-height: 0.78;
+  line-height: 0.88;
   letter-spacing: -0.055em;
   text-transform: uppercase;
   white-space: nowrap;
   color: var(--ink);
   margin-left: 0;
-  margin-bottom: -0.04em;
+  margin-bottom: 0;
   transform-origin: left bottom;
   will-change: transform;
   user-select: none;
