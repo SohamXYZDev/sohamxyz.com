@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>From ReddLeads to Orbent: Filtering Live Social Posts for Real Buyer Intent — Soham Mitra (SohamXYZ)</title>
+  <meta name="description" content="How Soham Mitra and Parth Belwal evolved ReddLeads into Orbent to filter live social discussions for high-intent buyers." />
+  <meta name="author" content="Soham Mitra" />
+  <link rel="canonical" href="https://www.sohamxyz.com/writing/orbent-intent-signals.html" />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#7d0c14" />
+  <link rel="icon" href="/favicon.ico" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "From ReddLeads to Orbent: Filtering Live Social Posts for Real Buyer Intent",
+    "datePublished": "2026-12-22",
+    "url": "https://www.sohamxyz.com/writing/orbent-intent-signals.html",
+    "author": {
+      "@type": "Person",
+      "@id": "https://www.sohamxyz.com/#person",
+      "name": "Soham Mitra",
+      "alternateName": "SohamXYZ",
+      "url": "https://www.sohamxyz.com/"
+    }
+  }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Chivo:wght@400;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../style.css?v=4" />
+  <style>
+    .article-wrap { max-width: 740px; margin: 0 auto; padding: clamp(32px, 5vw, 64px) var(--margin) 88px; }
+    .article-back { display: inline-block; font-size: var(--step-small); color: var(--muted); margin-bottom: 20px; text-decoration: underline; }
+    .article-title { font-size: clamp(2rem, 4.2vw, 3.1rem); font-weight: 900; letter-spacing: -0.035em; line-height: 1.08; margin-bottom: 14px; }
+    .article-meta { font-size: var(--step-small); color: var(--muted); margin-bottom: 36px; padding-bottom: 18px; border-bottom: 1px solid rgba(125, 12, 20, 0.2); }
+    .article-body h2 { font-size: 1.45rem; font-weight: 700; letter-spacing: -0.02em; margin: 32px 0 12px; }
+    .article-body p { margin-bottom: 16px; line-height: 1.65; }
+    .article-body ol { margin: 0 0 18px 22px; line-height: 1.65; }
+    .article-body li { margin-bottom: 8px; }
+    .article-body a { text-decoration: underline; text-underline-offset: 3px; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a href="/" class="wordmark">SohamXYZ</a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="/#work">Work</a>
+      <a href="/#showcase">Products</a>
+      <a href="/writing/">Writing</a>
+      <a href="/#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main class="article-wrap">
+    <a href="/writing/" class="article-back">&larr; All writing</a>
+    <article>
+      <h1 class="article-title">From ReddLeads to Orbent: Filtering Live Social Posts for Real Buyer Intent</h1>
+      <div class="article-meta">By <a href="/">Soham Mitra (SohamXYZ)</a> &middot; Dec 22, 2026</div>
+      <div class="article-body">
+        <p>Keyword alerts are easy to build and mostly useless in practice. If you monitor a term like "CRM" or "analytics" on Reddit, 95% of the matches are people complaining about pricing, sharing memes, or posting tutorials. Reading through all of that by hand wastes hours.</p>
+        <p>Last year I built <a href="https://reddleads.com" target="_blank" rel="noopener noreferrer">ReddLeads</a> to pull high-intent discussions from Reddit for B2B founders. This year, together with <a href="https://www.linkedin.com/in/parth-belwal-6b8124427/" target="_blank" rel="noopener noreferrer">Parth Belwal</a>, I am rebuilding and expanding that system into <a href="https://orbent.tech" target="_blank" rel="noopener noreferrer">Orbent</a>.</p>
+
+        <h2>Why keyword matching breaks down</h2>
+        <ol>
+          <li><strong>High noise.</strong> Someone asking "why does every CRM suck" has a different intent from someone asking "what lightweight CRM handles 500 leads without per-seat pricing."</li>
+          <li><strong>Missed phrasing.</strong> Buyers rarely use the category name in their post title. They describe the symptom instead, like "spending two hours every Monday copying Stripe rows into a sheet."</li>
+        </ol>
+
+        <h2>Scoring intent before surfacing a thread</h2>
+        <p>In ReddLeads and Orbent, raw posts go through a filtering and scoring pass before they ever reach a user's feed. The pipeline checks whether the author is asking for a recommendation, comparing alternatives, or describing an active pain point they want to pay to solve. Posts that are purely promotional, news links, or general chatter get dropped.</p>
+        <p>Keeping the signal-to-noise ratio high matters more than showing a huge volume of mentions. Ten real threads where someone is actively looking for a tool beat a thousand generic keyword hits.</p>
+
+        <h2>What comes next</h2>
+        <p><a href="https://orbent.tech" target="_blank" rel="noopener noreferrer">Orbent</a> is currently in early waitlist ahead of launch, alongside <a href="https://cashauth.com" target="_blank" rel="noopener noreferrer">CashAuth</a> and <a href="https://www.sohamxyz.com/openboard">OpenBoard</a>.</p>
+      </div>
+    </article>
+  </main>
+</body>
+</html>

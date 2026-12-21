@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Why I Built a Zero-Framework SAT Practice Engine That Loads in Under 100ms — Soham Mitra (SohamXYZ)</title>
+  <meta name="description" content="How Soham Mitra built OpenBoard in vanilla HTML, CSS, and JavaScript to load in under 100ms on legacy 2013 Pentium hardware with 4 GB RAM." />
+  <meta name="author" content="Soham Mitra" />
+  <link rel="canonical" href="https://www.sohamxyz.com/writing/openboard-100ms.html" />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#7d0c14" />
+  <link rel="icon" href="/favicon.ico" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Why I Built a Zero-Framework SAT Practice Engine That Loads in Under 100ms",
+    "datePublished": "2026-12-22",
+    "url": "https://www.sohamxyz.com/writing/openboard-100ms.html",
+    "author": {
+      "@type": "Person",
+      "@id": "https://www.sohamxyz.com/#person",
+      "name": "Soham Mitra",
+      "alternateName": "SohamXYZ",
+      "url": "https://www.sohamxyz.com/"
+    }
+  }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Chivo:wght@400;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../style.css?v=4" />
+  <style>
+    .article-wrap { max-width: 740px; margin: 0 auto; padding: clamp(32px, 5vw, 64px) var(--margin) 88px; }
+    .article-back { display: inline-block; font-size: var(--step-small); color: var(--muted); margin-bottom: 20px; text-decoration: underline; }
+    .article-title { font-size: clamp(2rem, 4.2vw, 3.1rem); font-weight: 900; letter-spacing: -0.035em; line-height: 1.08; margin-bottom: 14px; }
+    .article-meta { font-size: var(--step-small); color: var(--muted); margin-bottom: 36px; padding-bottom: 18px; border-bottom: 1px solid rgba(125, 12, 20, 0.2); }
+    .article-body h2 { font-size: 1.45rem; font-weight: 700; letter-spacing: -0.02em; margin: 32px 0 12px; }
+    .article-body p { margin-bottom: 16px; line-height: 1.65; }
+    .article-body ol { margin: 0 0 18px 22px; line-height: 1.65; }
+    .article-body li { margin-bottom: 8px; }
+    .article-body a { text-decoration: underline; text-underline-offset: 3px; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a href="/" class="wordmark">SohamXYZ</a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="/#work">Work</a>
+      <a href="/#showcase">Products</a>
+      <a href="/writing/">Writing</a>
+      <a href="/#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main class="article-wrap">
+    <a href="/writing/" class="article-back">&larr; All writing</a>
+    <article>
+      <h1 class="article-title">Why I Built a Zero-Framework SAT Practice Engine That Loads in Under 100ms</h1>
+      <div class="article-meta">By <a href="/">Soham Mitra (SohamXYZ)</a> &middot; Dec 22, 2026 &middot; <a href="https://dev.to/sohamxyzdev/why-i-built-an-sat-practice-engine-that-loads-in-under-100ms-on-a-2013-pentium-53bo" target="_blank" rel="noopener noreferrer">Also on DEV</a></div>
+      <div class="article-body">
+        <p>Most modern web apps assume everyone is running an M3 MacBook on fiber internet. My main desktop in Kolkata has an Intel Pentium G2020 from 2013 and 4 GB of RAM. When a heavy Next.js bundle hydrates on that machine, the tab freezes for three seconds before a single button responds.</p>
+        <p>That hardware constraint is the reason <a href="https://www.sohamxyz.com/openboard">OpenBoard</a> exists.</p>
+
+        <h2>The problem with existing test prep sites</h2>
+        <p>Students preparing for the Digital SAT, AP exams, or the ACT spend hours clicking through practice questions. A lot of existing prep portals wrap a simple multiple-choice quiz inside megabytes of client-side JavaScript, tracking scripts, and layout shifts. On low-end school laptops or older desktops, switching from Question 4 to Question 5 lags enough to break focus.</p>
+        <p>I wanted an exam client that feels instant on hardware that is over a decade old.</p>
+
+        <h2>Vanilla JS, zero build step, direct DOM updates</h2>
+        <p>OpenBoard avoids frameworks on the exam client. Each module renders directly from static HTML, CSS, and plain JavaScript:</p>
+        <ol>
+          <li><strong>No virtual DOM diffing.</strong> Selecting an answer or crossing out an eliminated option updates a single class on the target element.</li>
+          <li><strong>Embedded Desmos and rough work side by side.</strong> For math modules, the question stays pinned on the left pane while the graphing calculator or scratchpad opens on the right. There is no modal covering the numbers you are trying to read.</li>
+          <li><strong>Keyboard-first navigation.</strong> Moving between questions, flagging items for review, and toggling elimination work without lifting your hands off the keyboard.</li>
+        </ol>
+        <p>Because there is no hydration step, first paint and interactivity happen together. On my Pentium G2020, the page loads in under 100ms from cache and stays responsive even with Chrome DevTools open.</p>
+
+        <h2>What is live right now</h2>
+        <p>You can try the exam hub at <a href="https://www.sohamxyz.com/openboard">sohamxyz.com/openboard</a>, which covers Digital SAT, AP, and ACT practice modules.</p>
+        <p>If you are building tools for students, test them on a slow machine with 4 GB of RAM. Anything that feels fast there will fly everywhere else.</p>
+      </div>
+    </article>
+  </main>
+</body>
+</html>

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Building Zero-Escrow Paid Discord Communities with a Single Stripe Restricted Key — Soham Mitra (SohamXYZ)</title>
+  <meta name="description" content="How Soham Mitra built CashAuth using Bring-Your-Own-Stripe Restricted Keys for 0-day holds and automated Discord role syncing." />
+  <meta name="author" content="Soham Mitra" />
+  <link rel="canonical" href="https://www.sohamxyz.com/writing/cashauth-byos-stripe.html" />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#7d0c14" />
+  <link rel="icon" href="/favicon.ico" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Building Zero-Escrow Paid Discord Communities with a Single Stripe Restricted Key",
+    "datePublished": "2026-12-22",
+    "url": "https://www.sohamxyz.com/writing/cashauth-byos-stripe.html",
+    "author": {
+      "@type": "Person",
+      "@id": "https://www.sohamxyz.com/#person",
+      "name": "Soham Mitra",
+      "alternateName": "SohamXYZ",
+      "url": "https://www.sohamxyz.com/"
+    }
+  }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Chivo:wght@400;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../style.css?v=4" />
+  <style>
+    .article-wrap { max-width: 740px; margin: 0 auto; padding: clamp(32px, 5vw, 64px) var(--margin) 88px; }
+    .article-back { display: inline-block; font-size: var(--step-small); color: var(--muted); margin-bottom: 20px; text-decoration: underline; }
+    .article-title { font-size: clamp(2rem, 4.2vw, 3.1rem); font-weight: 900; letter-spacing: -0.035em; line-height: 1.08; margin-bottom: 14px; }
+    .article-meta { font-size: var(--step-small); color: var(--muted); margin-bottom: 36px; padding-bottom: 18px; border-bottom: 1px solid rgba(125, 12, 20, 0.2); }
+    .article-body h2 { font-size: 1.45rem; font-weight: 700; letter-spacing: -0.02em; margin: 32px 0 12px; }
+    .article-body p { margin-bottom: 16px; line-height: 1.65; }
+    .article-body ol { margin: 0 0 18px 22px; line-height: 1.65; }
+    .article-body li { margin-bottom: 8px; }
+    .article-body a { text-decoration: underline; text-underline-offset: 3px; }
+    .article-body code { font-family: ui-monospace, monospace; font-size: 0.92em; background: rgba(125, 12, 20, 0.08); padding: 2px 5px; border-radius: 3px; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a href="/" class="wordmark">SohamXYZ</a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="/#work">Work</a>
+      <a href="/#showcase">Products</a>
+      <a href="/writing/">Writing</a>
+      <a href="/#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main class="article-wrap">
+    <a href="/writing/" class="article-back">&larr; All writing</a>
+    <article>
+      <h1 class="article-title">Building Zero-Escrow Paid Discord Communities with a Single Stripe Restricted Key</h1>
+      <div class="article-meta">By <a href="/">Soham Mitra (SohamXYZ)</a> &middot; Dec 22, 2026</div>
+      <div class="article-body">
+        <p>If you run a paid Discord community, most monetization tools sit in the middle of your money. A buyer pays the platform, the platform holds the balance for days or weeks, takes a cut, and eventually pays you out. If the platform freezes accounts or changes payout rules, your revenue is stuck.</p>
+        <p>When I built <a href="https://cashauth.com" target="_blank" rel="noopener noreferrer">CashAuth</a>, I wanted the opposite model: 0-day holds, zero escrow, and a setup that takes one paste instead of a week of webhook debugging.</p>
+
+        <h2>How Bring-Your-Own-Stripe (BYOS) works</h2>
+        <p>Instead of routing payments through a central merchant account, CashAuth asks the community owner for a single Stripe Restricted Key (<code>rk_live_...</code>) with scoped permissions for Checkout Sessions, Customers, and Subscriptions.</p>
+        <ol>
+          <li>CashAuth creates the Stripe Checkout Session directly inside the creator's own Stripe account.</li>
+          <li>The buyer's payment settles straight to the creator's bank on their normal Stripe payout schedule.</li>
+          <li>CashAuth never touches or holds the buyer's funds.</li>
+        </ol>
+
+        <h2>Syncing Discord roles without manual cleanup</h2>
+        <p>Payment is only half the problem. The harder part is keeping Discord roles accurate when subscriptions renew, fail, cancel, or get refunded.</p>
+        <p>CashAuth pairs the web checkout with a Discord bot and background worker (<code>cashauth-web</code>, <code>cashauth-bot</code>, and <code>cashauth-worker</code>) that listen for subscription state changes. When a payment succeeds, the member gets their role automatically. When a subscription lapses or is canceled at period end, the role is revoked on schedule.</p>
+
+        <h2>Pricing tradeoffs</h2>
+        <p>Because CashAuth does not hold buyer funds, platform usage fees (8% on the Free tier up to 15 active members, or $29/month + 3% on Pro) are billed separately rather than skimmed from escrow. Live Free-tier plans also start at $5 so Stripe's fixed card processing fees do not wipe out small creators' margins.</p>
+        <p>Check out the live app at <a href="https://cashauth.com" target="_blank" rel="noopener noreferrer">cashauth.com</a>.</p>
+      </div>
+    </article>
+  </main>
+</body>
+</html>
