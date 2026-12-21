@@ -109,15 +109,15 @@ button:focus-visible {
   transform: translateY(-1px);
 }
 
-/* Hero — One word, cropped */
+/* Hero — Monumental name above intro */
 .hero {
   position: relative;
   min-height: calc(100svh - 72px);
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  padding: 32px var(--margin) 24px;
-  gap: 24px;
+  justify-content: flex-start;
+  padding: 20px var(--margin) 40px;
+  gap: 32px;
   overflow: hidden;
 }
 
