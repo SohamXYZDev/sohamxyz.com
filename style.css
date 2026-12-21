@@ -115,17 +115,17 @@ button:focus-visible {
   min-height: calc(100svh - 72px);
   display: flex;
   flex-direction: column;
-  justify-content: flex-start;
-  padding: 20px var(--margin) 40px;
-  gap: 32px;
+  justify-content: center;
+  padding: 12px var(--margin) 28px;
+  gap: clamp(16px, 2.5svh, 28px);
   overflow: hidden;
 }
 
 .hero-top {
-  max-width: 34ch;
+  max-width: 56ch;
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: clamp(14px, 2svh, 22px);
   z-index: 2;
 }
 
@@ -164,7 +164,7 @@ button:focus-visible {
 }
 
 .hero-monument {
-  font-size: clamp(140px, 23.5vw, 370px);
+  font-size: clamp(120px, min(22vw, 34svh), 360px);
   font-weight: 900;
   line-height: 0.88;
   letter-spacing: -0.055em;
