@@ -27,4 +27,5 @@ Disallow: /openboard/sat/api/
 Disallow: /sat/api/
 Crawl-delay: 1
 
-Sitemap: https://sohamxyz.com/sitemap.xml
+Sitemap: https://www.sohamxyz.com/sitemap.xml
+Sitemap: https://www.sohamxyz.com/fourx/sitemap.xml
