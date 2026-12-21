@@ -35,27 +35,46 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "Person",
-    "name": "Soham Mitra",
-    "alternateName": "SohamXYZ",
-    "url": "https://www.sohamxyz.com/",
-    "email": "mailto:soham@sohamxyz.com",
-    "jobTitle": "Founder & Systems Developer",
-    "address": {
-      "@type": "PostalAddress",
-      "addressLocality": "Kolkata",
-      "addressCountry": "IN"
-    },
-    "sameAs": [
-      "https://github.com/SohamXYZDev",
-      "https://x.com/sohamxyz",
-      "https://www.linkedin.com/in/sohamxyz/",
-      "https://dev.to/sohamxyzdev",
-      "https://orbent.tech",
-      "https://cashauth.com",
-      "https://reddleads.com",
-      "https://www.sohamxyz.com/openboard",
-      "https://www.sohamxyz.com/fourx/"
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://www.sohamxyz.com/#website",
+        "url": "https://www.sohamxyz.com/",
+        "name": "Soham Mitra (SohamXYZ)",
+        "alternateName": "SohamXYZ"
+      },
+      {
+        "@type": "ProfilePage",
+        "@id": "https://www.sohamxyz.com/#profilepage",
+        "url": "https://www.sohamxyz.com/",
+        "name": "Soham Mitra (SohamXYZ) — Founder of Orbent, CashAuth & OpenBoard",
+        "mainEntity": {
+          "@type": "Person",
+          "@id": "https://www.sohamxyz.com/#person",
+          "name": "Soham Mitra",
+          "alternateName": "SohamXYZ",
+          "url": "https://www.sohamxyz.com/",
+          "email": "mailto:soham@sohamxyz.com",
+          "jobTitle": "Founder & Systems Developer",
+          "description": "18-year-old solo founder and systems developer in Kolkata building Orbent, CashAuth, OpenBoard, and FourX.",
+          "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Kolkata",
+            "addressCountry": "IN"
+          },
+          "sameAs": [
+            "https://github.com/SohamXYZDev",
+            "https://x.com/sohamxyz",
+            "https://www.linkedin.com/in/sohamxyz/",
+            "https://dev.to/sohamxyzdev",
+            "https://orbent.tech",
+            "https://cashauth.com",
+            "https://reddleads.com",
+            "https://www.sohamxyz.com/openboard",
+            "https://www.sohamxyz.com/fourx/"
+          ]
+        }
+      }
     ]
   }
   </script>
