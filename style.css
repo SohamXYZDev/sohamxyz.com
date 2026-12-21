@@ -109,6 +109,18 @@ button:focus-visible {
   transform: translateY(-1px);
 }
 
+@media (max-width: 520px) {
+  .site-header {
+    gap: 12px;
+  }
+  .site-nav {
+    gap: 14px;
+  }
+  .site-nav a {
+    font-size: 13.5px;
+  }
+}
+
 /* Hero — Monumental name above intro */
 .hero {
   position: relative;
